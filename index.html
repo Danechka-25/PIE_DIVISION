@@ -6,17 +6,20 @@
   <meta name="theme-color" content="#a7192c">
   <meta name="description" content="PIE DIVISION — бенто-торты и праздничные торты на заказ в Санкт-Петербурге. Соберите заявку онлайн.">
   <title>PIE DIVISION — торты на заказ в СПб</title>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="page-progress" aria-hidden="true">
+    <span id="pageProgressBar"></span>
+  </div>
   <header class="hero">
     <nav class="nav container">
       <a class="brand" href="#top" aria-label="PIE DIVISION — на главную">
-        <img src="assets/logo.svg" alt="" width="44" height="44">
+        <img src="logo.svg" alt="" width="44" height="44">
         <span><b>PIE DIVISION</b><small>торты на заказ · СПб</small></span>
       </a>
       <a class="nav-link" href="#order">Собрать торт</a>
@@ -43,8 +46,8 @@
 
       <div class="hero-art" aria-hidden="true">
         <div class="hero-circle"></div>
-        <img class="hero-cake hero-cake-one" src="assets/flavors/red-velvet-strawberry.png" alt="">
-        <img class="hero-cake hero-cake-two" src="assets/flavors/lemon-blueberry.png" alt="">
+        <img class="hero-cake hero-cake-one" src="red-velvet-strawberry.png" alt="">
+        <img class="hero-cake hero-cake-two" src="lemon-blueberry.png" alt="">
         <div class="hero-note">Соберите идеальный<br>торт за несколько минут</div>
       </div>
     </div>
@@ -202,11 +205,14 @@
             <div class="submit-actions">
               <button class="button button-telegram" type="button" data-send="telegram">Отправить в Telegram</button>
               <button class="button button-whatsapp" type="button" data-send="whatsapp">Отправить в WhatsApp</button>
-              <button id="shareOrder" class="button button-ghost-dark" type="button">Поделиться заявкой с фото</button>
+              <button id="shareOrder" class="button button-ghost-dark" type="button">Отправить заявку вместе с фото</button>
             </div>
             <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
             <small class="messenger-note">
-              Текст заявки будет скопирован и открыт в выбранном мессенджере. Если браузер не сможет передать изображение автоматически, прикрепите загруженный референс в чат вручную.
+              Telegram откроется сразу в диалоге с <b>@pie_division</b>, а WhatsApp — с номером
+              <b>+7 905 229-89-08</b>. На компьютере сайт постарается скопировать референс:
+              останется вставить его в чат сочетанием Ctrl/⌘ + V. На телефоне кнопка
+              «Отправить заявку вместе с фото» передаёт текст и изображение через системное меню.
             </small>
           </div>
         </div>
@@ -218,17 +224,40 @@
         <p class="section-kicker">Остаёмся на связи</p>
         <h2>Больше тортов, идей и новостей</h2>
         <div class="social-grid">
-          <a href="https://taplink.cc/pie_division" target="_blank" rel="noopener">Написать в Telegram <span>↗</span></a>
+          <a href="https://t.me/pie_division" target="_blank" rel="noopener">Написать в Telegram <span>↗</span></a>
           <a href="https://taplink.cc/pie_division" target="_blank" rel="noopener">Telegram-канал <span>↗</span></a>
           <a href="https://www.instagram.com/pie_division/" target="_blank" rel="noopener">Instagram* <span>↗</span></a>
           <a href="https://vk.com/pie_division" target="_blank" rel="noopener">ВКонтакте <span>↗</span></a>
-          <a href="https://wa.me/79052285908" target="_blank" rel="noopener">Написать в WhatsApp* <span>↗</span></a>
+          <a href="https://wa.me/79052298908" target="_blank" rel="noopener">Написать в WhatsApp* <span>↗</span></a>
           <a href="https://taplink.cc/pie_division" target="_blank" rel="noopener">Все контакты <span>↗</span></a>
         </div>
         <p class="legal-note">* Meta Platforms Inc. признана экстремистской организацией, её деятельность запрещена на территории Российской Федерации.</p>
       </div>
     </section>
   </main>
+
+
+    <section class="taplink-cta">
+      <div class="container taplink-cta-inner">
+        <div class="taplink-copy">
+          <span class="taplink-heart" aria-hidden="true">♥</span>
+          <div>
+            <p class="section-kicker">Все ссылки в одном месте</p>
+            <h2>Загляните в наши соцсети</h2>
+            <p>Работы, отзывы, новости и быстрый способ связаться с PIE DIVISION.</p>
+          </div>
+        </div>
+
+        <a class="taplink-button" href="https://taplink.cc/pie_division" target="_blank" rel="noopener noreferrer">
+          <span class="taplink-button-icon" aria-hidden="true">↗</span>
+          <span>
+            <b>Наши соцсети</b>
+            <small>Открыть Taplink PIE DIVISION</small>
+          </span>
+          <span class="taplink-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
 
   <footer class="footer">
     <div class="container footer-inner">
