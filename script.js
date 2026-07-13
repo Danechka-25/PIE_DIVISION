@@ -3,49 +3,49 @@ const fillings = [
     id: "lemon-blueberry",
     name: "Лимон — черника",
     description: "Ванильный бисквит, лимонный курд, черничная начинка, кремчиз",
-    image: "assets/flavors/lemon-blueberry.png"
+    image: "lemon-blueberry.png"
   },
   {
     id: "peach-strawberry",
     name: "Персик — клубника",
     description: "Ванильный бисквит, клубничный конфитюр, персиковая начинка, кремчиз",
-    image: "assets/flavors/peach-strawberry.png"
+    image: "peach-strawberry.png"
   },
   {
     id: "drunken-cherry",
     name: "Пьяная вишня",
     description: "Шоколадный бисквит, вишнёвая начинка на коньяке, кремчиз",
-    image: "assets/flavors/drunken-cherry.png"
+    image: "drunken-cherry.png"
   },
   {
     id: "snickers",
     name: "Сникерс",
     description: "Шоколадный бисквит, солёная карамель, арахис, кремчиз",
-    image: "assets/flavors/snickers.png"
+    image: "snickers.png"
   },
   {
     id: "chocolate-berries",
     name: "Шоколад — ягоды",
     description: "Шоколадный бисквит, начинка из клубники и чёрной смородины, кремчиз",
-    image: "assets/flavors/chocolate-berries.png"
+    image: "chocolate-berries.png"
   },
   {
     id: "chocolate-banana",
     name: "Шоколад — бананы",
     description: "Шоколадный бисквит, бананы в карамели, кремчиз",
-    image: "assets/flavors/chocolate-banana.png"
+    image: "chocolate-banana.png"
   },
   {
     id: "carrot-pear",
     name: "Морковь с грушей",
     description: "Морковный бисквит с грецким орехом, груша в карамели, кремчиз",
-    image: "assets/flavors/carrot-pear.png"
+    image: "carrot-pear.png"
   },
   {
     id: "red-velvet-strawberry",
     name: "Красный бархат с клубникой",
     description: "Бисквит «красный бархат», клубничный конфитюр, кремчиз",
-    image: "assets/flavors/red-velvet-strawberry.png"
+    image: "red-velvet-strawberry.png"
   }
 ];
 
