@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a7192c">
+  <meta name="description" content="PIE DIVISION — бенто-торты и праздничные торты на заказ в Санкт-Петербурге. Соберите заявку онлайн.">
+  <title>PIE DIVISION — торты на заказ в СПб</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <a class="brand" href="#top" aria-label="PIE DIVISION — на главную">
+        <img src="assets/logo.svg" alt="" width="44" height="44">
+        <span><b>PIE DIVISION</b><small>торты на заказ · СПб</small></span>
+      </a>
+      <a class="nav-link" href="#order">Собрать торт</a>
+    </nav>
+
+    <div class="hero-inner container" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Домашняя кондитерская ЮгТауна</p>
+        <h1>Торт, который<br><em>запомнится</em></h1>
+        <p class="hero-text">
+          Готовим десерты с 2017 года. PIE DIVISION — это вкусно,
+          стильно и актуально ❤️
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#order">Собрать заявку</a>
+          <a class="button button-ghost" href="#fillings">Посмотреть начинки</a>
+        </div>
+        <div class="hero-points" aria-label="Преимущества">
+          <span>ручная работа</span>
+          <span>дизайн по референсу</span>
+          <span>Санкт-Петербург</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-circle"></div>
+        <img class="hero-cake hero-cake-one" src="assets/flavors/red-velvet-strawberry.png" alt="">
+        <img class="hero-cake hero-cake-two" src="assets/flavors/lemon-blueberry.png" alt="">
+        <div class="hero-note">Соберите идеальный<br>торт за несколько минут</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro container">
+      <p class="section-kicker">Ваш праздник — ваши правила</p>
+      <h2>Выберите вес, начинку и дизайн.<br>Мы превратим идею в десерт.</h2>
+    </section>
+
+    <form id="order" class="order-form" novalidate>
+      <section class="form-section container">
+        <div class="step-heading">
+          <span class="step-number">01</span>
+          <div>
+            <p class="section-kicker">Контактные данные</p>
+            <h2>Как с вами связаться?</h2>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <label class="field">
+            <span>Ваше имя и фамилия *</span>
+            <input id="customerName" name="customerName" type="text" autocomplete="name" placeholder="Например, Анна Иванова" required>
+            <small class="field-error">Пожалуйста, укажите имя.</small>
+          </label>
+
+          <label class="field">
+            <span>Telegram, WhatsApp или телефон *</span>
+            <input id="contact" name="contact" type="text" autocomplete="tel" placeholder="@username или +7 900 000-00-00" required>
+            <small class="field-error">Укажите контакт для обратной связи.</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section section-tinted">
+        <div class="container">
+          <div class="step-heading">
+            <span class="step-number">02</span>
+            <div>
+              <p class="section-kicker">Размер торта</p>
+              <h2>Какой вес вам нужен?</h2>
+              <p class="section-note">Выберите ориентировочный вес. Итоговый вес может немного меняться в зависимости от начинки и декора.</p>
+            </div>
+          </div>
+          <div id="weightOptions" class="choice-pills" role="radiogroup" aria-label="Вес торта"></div>
+        </div>
+      </section>
+
+      <section class="form-section container" id="fillings">
+        <div class="step-heading">
+          <span class="step-number">03</span>
+          <div>
+            <p class="section-kicker">Начинка</p>
+            <h2>Выберите любимое сочетание</h2>
+            <p class="section-note">Нажмите на карточку, чтобы выбрать один вариант.</p>
+          </div>
+        </div>
+
+        <div id="fillingGrid" class="filling-grid" role="radiogroup" aria-label="Начинка торта"></div>
+
+        <label class="beer-option">
+          <input id="beerBiscuit" name="beerBiscuit" type="checkbox">
+          <span class="custom-check" aria-hidden="true"></span>
+          <span class="beer-icon" aria-hidden="true">🍻</span>
+          <span>
+            <b>Добавить «пивной бисквит»?</b>
+            <small>Необычный акцент для тематического или мужского торта. Детали и совместимость с начинкой согласуем отдельно.</small>
+          </span>
+        </label>
+      </section>
+
+      <section class="form-section section-tinted">
+        <div class="container">
+          <div class="step-heading">
+            <span class="step-number">04</span>
+            <div>
+              <p class="section-kicker">Дизайн</p>
+              <h2>Загрузите референс</h2>
+              <p class="section-note">Можно выбрать фото из галереи или файлов, перетащить его сюда, вставить из буфера обмена либо сделать снимок на телефоне.</p>
+            </div>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Загрузить изображение референса">
+            <input id="referenceImage" name="referenceImage" type="file" accept="image/*" capture="environment" hidden>
+            <div id="uploadPrompt" class="upload-prompt">
+              <div class="upload-icon">＋</div>
+              <b>Добавить изображение</b>
+              <span>Нажмите, перетащите файл или вставьте Ctrl/⌘ + V</span>
+            </div>
+            <div id="previewWrap" class="preview-wrap" hidden>
+              <img id="imagePreview" alt="Предпросмотр референса">
+              <button id="removeImage" class="remove-image" type="button" aria-label="Удалить изображение">×</button>
+              <span id="imageName"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section container">
+        <div class="step-heading">
+          <span class="step-number">05</span>
+          <div>
+            <p class="section-kicker">Повод и дата</p>
+            <h2>Расскажите о празднике</h2>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <label class="field">
+            <span>Какой у вас праздник? *</span>
+            <input id="occasion" name="occasion" type="text" placeholder="День рождения, свадьба, помолвка…" required>
+            <small class="field-error">Укажите вид праздника.</small>
+          </label>
+
+          <label class="field">
+            <span>Дата празднования *</span>
+            <input id="eventDate" name="eventDate" type="date" required>
+            <small class="field-error">Выберите дату.</small>
+          </label>
+        </div>
+
+        <label class="field field-wide">
+          <span>Пожелания к дизайну и надписи</span>
+          <textarea id="designNotes" name="designNotes" rows="4" placeholder="Цвета, надпись, декор, важные детали…"></textarea>
+        </label>
+      </section>
+
+      <section class="form-section summary-section">
+        <div class="container summary-layout">
+          <div class="summary-copy">
+            <p class="section-kicker">Почти готово</p>
+            <h2>Проверьте заявку</h2>
+            <p>
+              Финальная стоимость рассчитывается индивидуально после уточнения веса,
+              начинки, сложности оформления и дополнительных элементов. Напишите нам —
+              мы подтвердим возможность изготовления, согласуем детали и назовём точную цену.
+            </p>
+          </div>
+
+          <div class="summary-card">
+            <h3>Ваша заявка</h3>
+            <dl id="orderSummary">
+              <div><dt>Имя</dt><dd>не указано</dd></div>
+              <div><dt>Контакт</dt><dd>не указан</dd></div>
+              <div><dt>Вес</dt><dd>1,5 кг</dd></div>
+              <div><dt>Начинка</dt><dd>не выбрана</dd></div>
+              <div><dt>Пивной бисквит</dt><dd>нет</dd></div>
+              <div><dt>Праздник</dt><dd>не указан</dd></div>
+              <div><dt>Дата</dt><dd>не выбрана</dd></div>
+              <div><dt>Референс</dt><dd>не загружен</dd></div>
+            </dl>
+
+            <div class="submit-actions">
+              <button class="button button-telegram" type="button" data-send="telegram">Отправить в Telegram</button>
+              <button class="button button-whatsapp" type="button" data-send="whatsapp">Отправить в WhatsApp</button>
+              <button id="shareOrder" class="button button-ghost-dark" type="button">Поделиться заявкой с фото</button>
+            </div>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            <small class="messenger-note">
+              Текст заявки будет скопирован и открыт в выбранном мессенджере. Если браузер не сможет передать изображение автоматически, прикрепите загруженный референс в чат вручную.
+            </small>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <section class="socials">
+      <div class="container">
+        <p class="section-kicker">Остаёмся на связи</p>
+        <h2>Больше тортов, идей и новостей</h2>
+        <div class="social-grid">
+          <a href="https://taplink.cc/pie_division" target="_blank" rel="noopener">Написать в Telegram <span>↗</span></a>
+          <a href="https://taplink.cc/pie_division" target="_blank" rel="noopener">Telegram-канал <span>↗</span></a>
+          <a href="https://www.instagram.com/pie_division/" target="_blank" rel="noopener">Instagram* <span>↗</span></a>
+          <a href="https://vk.com/pie_division" target="_blank" rel="noopener">ВКонтакте <span>↗</span></a>
+          <a href="https://wa.me/79052285908" target="_blank" rel="noopener">Написать в WhatsApp* <span>↗</span></a>
+          <a href="https://taplink.cc/pie_division" target="_blank" rel="noopener">Все контакты <span>↗</span></a>
+        </div>
+        <p class="legal-note">* Meta Platforms Inc. признана экстремистской организацией, её деятельность запрещена на территории Российской Федерации.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <b>PIE DIVISION</b>
+        <p>Домашняя кондитерская ЮгТауна · Санкт-Петербург</p>
+      </div>
+      <p>Готовим десерты с 2017 года ❤️</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
