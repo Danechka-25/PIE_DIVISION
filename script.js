@@ -3,49 +3,49 @@ const fillings = [
     id: "lemon-blueberry",
     name: "Лимон — черника",
     description: "Ванильный бисквит, лимонный курд, черничная начинка, кремчиз",
-    image: "assets/flavors/lemon-blueberry.png"
+    image: "lemon-blueberry.png"
   },
   {
     id: "peach-strawberry",
     name: "Персик — клубника",
     description: "Ванильный бисквит, клубничный конфитюр, персиковая начинка, кремчиз",
-    image: "assets/flavors/peach-strawberry.png"
+    image: "peach-strawberry.png"
   },
   {
     id: "drunken-cherry",
     name: "Пьяная вишня",
     description: "Шоколадный бисквит, вишнёвая начинка на коньяке, кремчиз",
-    image: "assets/flavors/drunken-cherry.png"
+    image: "drunken-cherry.png"
   },
   {
     id: "snickers",
     name: "Сникерс",
     description: "Шоколадный бисквит, солёная карамель, арахис, кремчиз",
-    image: "assets/flavors/snickers.png"
+    image: "snickers.png"
   },
   {
     id: "chocolate-berries",
     name: "Шоколад — ягоды",
     description: "Шоколадный бисквит, начинка из клубники и чёрной смородины, кремчиз",
-    image: "assets/flavors/chocolate-berries.png"
+    image: "chocolate-berries.png"
   },
   {
     id: "chocolate-banana",
     name: "Шоколад — бананы",
     description: "Шоколадный бисквит, бананы в карамели, кремчиз",
-    image: "assets/flavors/chocolate-banana.png"
+    image: "chocolate-banana.png"
   },
   {
     id: "carrot-pear",
     name: "Морковь с грушей",
     description: "Морковный бисквит с грецким орехом, груша в карамели, кремчиз",
-    image: "assets/flavors/carrot-pear.png"
+    image: "carrot-pear.png"
   },
   {
     id: "red-velvet-strawberry",
     name: "Красный бархат с клубникой",
     description: "Бисквит «красный бархат», клубничный конфитюр, кремчиз",
-    image: "assets/flavors/red-velvet-strawberry.png"
+    image: "red-velvet-strawberry.png"
   }
 ];
 
@@ -152,7 +152,7 @@ function buildMessage() {
     `Праздник: ${data.occasion || "не указан"}`,
     `Дата: ${formatDate(data.date) || "не выбрана"}`,
     `Пожелания: ${data.notes || "нет"}`,
-    `Референс: ${data.reference ? `прикреплю изображение «${data.reference.name}»` : "не приложен"}`,
+    `Референс: ${data.reference ? "изображение выбрано и будет отправлено отдельным вложением" : "не приложен"}`,
     "",
     "Подскажите, пожалуйста, стоимость и возможность изготовления к выбранной дате."
   ].join("\n");
@@ -273,53 +273,189 @@ form.addEventListener("input", (event) => {
 });
 form.addEventListener("change", updateSummary);
 
+async function convertImageToPngBlob(file) {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = objectUrl;
+    await image.decode();
+
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => blob ? resolve(blob) : reject(new Error("Не удалось подготовить изображение")),
+        "image/png"
+      );
+    });
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+async function copyReferenceImage(file) {
+  if (!file || !navigator.clipboard?.write || !window.ClipboardItem) return false;
+
+  try {
+    const pngBlob = file.type === "image/png" ? file : await convertImageToPngBlob(file);
+    await navigator.clipboard.write([
+      new ClipboardItem({ "image/png": pngBlob })
+    ]);
+    return true;
+  } catch (error) {
+    console.warn("Копирование изображения не поддерживается:", error);
+    return false;
+  }
+}
+
+function openMessenger(url) {
+  const opened = window.open(url, "_blank", "noopener");
+  if (!opened) window.location.href = url;
+}
+
 document.querySelectorAll("[data-send]").forEach((button) => {
   button.addEventListener("click", async () => {
     if (!validateForm()) return;
+
     const message = buildMessage();
-    await copyMessage(message);
+    const encodedMessage = encodeURIComponent(message);
+    const data = getFormData();
+
+    // Текст передаётся прямо в поле сообщения выбранного чата.
+    // Если есть референс, на поддерживаемом компьютере он копируется в буфер,
+    // чтобы его можно было сразу вставить в чат сочетанием Ctrl/⌘ + V.
+    let imageCopied = false;
+    if (data.reference) {
+      imageCopied = await copyReferenceImage(data.reference);
+    }
 
     if (button.dataset.send === "telegram") {
-      const url = `https://t.me/share/url?url=${encodeURIComponent("https://taplink.cc/pie_division")}&text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-      statusNode.textContent = "Telegram открыт. Выберите чат PIE DIVISION и вставьте референс, если он загружен.";
+      const url = `https://t.me/pie_division?text=${encodedMessage}`;
+      openMessenger(url);
+
+      statusNode.textContent = data.reference
+        ? (imageCopied
+            ? "Открыт диалог @pie_division. Референс скопирован — вставьте его в чат сочетанием Ctrl/⌘ + V."
+            : "Открыт диалог @pie_division. Прикрепите выбранный референс через значок скрепки.")
+        : "Открыт диалог @pie_division с готовым текстом заявки.";
     } else {
-      const url = `https://wa.me/79052285908?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-      statusNode.textContent = "WhatsApp открыт с готовым текстом заявки.";
+      const url = `https://wa.me/79052298908?text=${encodedMessage}`;
+      openMessenger(url);
+
+      statusNode.textContent = data.reference
+        ? (imageCopied
+            ? "Открыт WhatsApp +7 905 229-89-08. Референс скопирован — вставьте его сочетанием Ctrl/⌘ + V."
+            : "Открыт WhatsApp +7 905 229-89-08. Прикрепите выбранный референс через значок скрепки.")
+        : "Открыт WhatsApp +7 905 229-89-08 с готовым текстом заявки.";
     }
   });
-});
-
-byId("shareOrder").addEventListener("click", async () => {
-  if (!validateForm()) return;
-  const message = buildMessage();
-  const shareData = {
-    title: "Заявка на торт PIE DIVISION",
-    text: message
-  };
-
-  if (selectedFile && navigator.canShare?.({ files: [selectedFile] })) {
-    shareData.files = [selectedFile];
-  }
-
-  if (navigator.share) {
-    try {
-      await navigator.share(shareData);
-      statusNode.textContent = "Заявка передана в выбранное приложение.";
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        await copyMessage(message);
-        statusNode.textContent = "Текст заявки скопирован.";
-      }
-    }
-  } else {
-    await copyMessage(message);
-    statusNode.textContent = "Текст заявки скопирован. Вставьте его в удобный мессенджер.";
-  }
 });
 
 const today = new Date();
 today.setDate(today.getDate() + 1);
 byId("eventDate").min = today.toISOString().split("T")[0];
 updateSummary();
+
+
+// ===== Анимации страницы =====
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const progressBar = document.querySelector("#pageProgressBar");
+
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  };
+
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+
+  if (!reduceMotion) {
+    document.documentElement.classList.add("motion-ready");
+
+    const revealNodes = document.querySelectorAll(
+      ".intro, .step-heading, .fields-grid, .choice-pills, .filling-card, " +
+      ".beer-option, .dropzone, .summary-copy, .summary-card, .social-grid a, .taplink-cta-inner"
+    );
+
+    revealNodes.forEach((node, index) => {
+      node.classList.add("reveal-item");
+      if (node.classList.contains("filling-card") || node.closest(".social-grid")) {
+        node.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
+      }
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
+    });
+
+    revealNodes.forEach((node) => observer.observe(node));
+  }
+
+  document.querySelectorAll(".button, .taplink-button").forEach((button) => {
+    button.addEventListener("pointerdown", (event) => {
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      button.append(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+  });
+})();
+
+
+// ===== Анимация для "Пивного бисквита" =====
+(() => {
+  const beerCheckbox = document.getElementById("beerBiscuit");
+  const beerOption = beerCheckbox?.closest(".beer-option");
+
+  if (!beerCheckbox || !beerOption) return;
+
+  const triggerCheers = () => {
+    beerOption.classList.remove("cheers");
+    // reflow для перезапуска анимации
+    void beerOption.offsetWidth;
+    beerOption.classList.add("cheers");
+    clearTimeout(triggerCheers._timer);
+    triggerCheers._timer = setTimeout(() => {
+      beerOption.classList.remove("cheers");
+    }, 1050);
+  };
+
+  beerCheckbox.addEventListener("change", () => {
+    if (beerCheckbox.checked) {
+      triggerCheers();
+    }
+  });
+
+  // Также запускаем при клике по уже выбранному блоку, если пользователь снимает/ставит галочку снова
+  beerOption.addEventListener("click", (event) => {
+    const interactive = event.target.closest("input, .custom-check, .beer-icon, b, small, span");
+    if (!interactive) return;
+    // Если кликнули, а после него чекбокс станет активным — запускаем анимацию с небольшим таймаутом
+    setTimeout(() => {
+      if (beerCheckbox.checked) {
+        triggerCheers();
+      }
+    }, 10);
+  });
+})();
